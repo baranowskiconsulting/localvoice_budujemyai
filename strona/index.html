@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dyktowanie na Windows lokalnie na Whisperze | LocalVoice BudujemyAI</title>
+<meta name="description" content="Przytrzymaj skrót, mów, puść — tekst sam wklei się tam, gdzie stoi kursor. Darmowa aplikacja na Windows: Whisper large-v3, turbo i small, w całości na Twoim komputerze.">
+<link rel="canonical" href="https://localvoice.budujemyai.pl/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Daniel Baranowski">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LocalVoice BudujemyAI">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://localvoice.budujemyai.pl/">
+<meta property="og:title" content="Dyktowanie na Windows lokalnie na Whisperze | LocalVoice BudujemyAI">
+<meta property="og:description" content="Przytrzymaj skrót, mów, puść — tekst sam wklei się tam, gdzie stoi kursor. Darmowa aplikacja na Windows: Whisper large-v3, turbo i small, w całości na Twoim komputerze.">
+<meta property="og:image" content="https://localvoice.budujemyai.pl/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LocalVoice: plakietka „Słucham” nad dokumentem, do którego wpada podyktowany tekst">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dyktowanie na Windows lokalnie na Whisperze | LocalVoice BudujemyAI">
+<meta name="twitter:description" content="Przytrzymaj skrót, mów, puść — tekst sam wklei się tam, gdzie stoi kursor. Darmowa aplikacja na Windows: Whisper large-v3, turbo i small, w całości na Twoim komputerze.">
+<meta name="twitter:image" content="https://localvoice.budujemyai.pl/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonty/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styl.css">
+<!-- JSON-LD: generuje narzedzia/strona-seo.mjs z treści strony (pytania i kroki) — nie edytować ręcznie -->
+<script type="application/ld+json" id="dane-seo">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://localvoice.budujemyai.pl/#aplikacja",
+      "name": "LocalVoice BudujemyAI",
+      "alternateName": [
+        "LocalVoice",
+        "localvoice_budujemyai"
+      ],
+      "url": "https://localvoice.budujemyai.pl/",
+      "description": "Darmowa aplikacja na Windows do dyktowania lokalnie na Whisperze: przytrzymaj skrót, mów, puść, a tekst wkleja się tam, gdzie stoi kursor. Mowa i tekst nie opuszczają komputera.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "softwareRequirements": "uv (Python 3.13), Node.js 24; zalecana karta graficzna NVIDIA z CUDA 12",
+      "inLanguage": "pl",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "PLN"
+      },
+      "featureList": [
+        "Dyktowanie w dowolnym programie: przytrzymaj skrót, mów, puść, tekst wkleja się przy kursorze",
+        "Modele Whisper do wyboru i pobrania: large-v3, large-v3-turbo (tryb Auto) i small",
+        "Tryb Auto wybiera small, gdy na dysku brakuje miejsca",
+        "Rozpoznawanie mowy w całości na komputerze, na karcie NVIDIA albo procesorze",
+        "Własny skrót klawiszowy, Esc anuluje dyktowanie",
+        "Zapis każdej transkrypcji do pliku .txt w wybranym folderze",
+        "Autostart z Windowsem, wybór mikrofonu i języka"
+      ],
+      "image": "https://localvoice.budujemyai.pl/og.png",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "sameAs": [
+        "https://github.com/baranowskiconsulting/localvoice_budujemyai"
+      ],
+      "author": {
+        "@id": "https://danielbaranowski.pl/#daniel"
+      },
+      "publisher": {
+        "@id": "https://budujemyai.pl/#organizacja"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://danielbaranowski.pl/#daniel",
+      "name": "Daniel Baranowski",
+      "url": "https://danielbaranowski.pl/",
+      "jobTitle": "Twórca projektu BudujemyAI, konsultant wdrożeń AI"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://budujemyai.pl/#organizacja",
+      "name": "BudujemyAI",
+      "url": "https://budujemyai.pl/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://localvoice.budujemyai.pl/#strona",
+      "url": "https://localvoice.budujemyai.pl/",
+      "name": "LocalVoice BudujemyAI",
+      "inLanguage": "pl",
+      "publisher": {
+        "@id": "https://budujemyai.pl/#organizacja"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://localvoice.budujemyai.pl/#strona-glowna",
+      "url": "https://localvoice.budujemyai.pl/",
+      "name": "Dyktowanie na Windows lokalnie na Whisperze | LocalVoice BudujemyAI",
+      "description": "Przytrzymaj skrót, mów, puść — tekst sam wklei się tam, gdzie stoi kursor. Darmowa aplikacja na Windows: Whisper large-v3, turbo i small, w całości na Twoim komputerze.",
+      "inLanguage": "pl",
+      "isPartOf": {
+        "@id": "https://localvoice.budujemyai.pl/#strona"
+      },
+      "about": {
+        "@id": "https://localvoice.budujemyai.pl/#aplikacja"
+      },
+      "author": {
+        "@id": "https://danielbaranowski.pl/#daniel"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://localvoice.budujemyai.pl/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://localvoice.budujemyai.pl/#instalacja",
+      "name": "Jak zainstalować LocalVoice: od zera do pierwszego dyktowania na Windows",
+      "inLanguage": "pl",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "uv i Node.js 24"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "Mikrofon"
+        },
+        {
+          "@type": "HowToTool",
+          "name": "Asystent AI z dostępem do plików, np. Claude Code"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Zainstaluj uv i Node.js 24",
+          "text": "uv instaluje Pythona dla silnika rozpoznawania mowy, a Node.js — okno aplikacji. W PowerShellu: winget install astral-sh.uv oraz winget install OpenJS.NodeJS. Potem zamknij i otwórz PowerShella na nowo.",
+          "url": "https://localvoice.budujemyai.pl/#krok-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Wyślij swojemu AI link do repozytorium",
+          "text": "Kod leży w publicznym repozytorium localvoice_budujemyai. Wklej asystentowi tę wiadomość.",
+          "url": "https://localvoice.budujemyai.pl/#krok-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Uruchom LocalVoice i pobierz model",
+          "text": "LocalVoice na pulpicie → Model Whisper → Pobierz. Na początek wystarczy large-v3-turbo (1,6 GB, kilkanaście sekund do kilku minut, zależnie od łącza). Gdy pasek dojdzie do końca, stan zmieni się na „Gotowy”. Model pobrany wcześniej przez inny program na faster-whisper zostanie użyty bez ponownego pobierania.",
+          "url": "https://localvoice.budujemyai.pl/#krok-3"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Pierwsze dyktowanie",
+          "text": "kliknij w pole tekstowe → przytrzymaj Prawy Ctrl → mów → puść. Otwórz Notatnik albo nowy mail, przytrzymaj Prawy Ctrl, powiedz zdanie i puść. Na koniec włącz w panelu „Uruchamiaj z Windowsem”, żeby LocalVoice był zawsze pod ręką.",
+          "url": "https://localvoice.budujemyai.pl/#krok-4"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://localvoice.budujemyai.pl/#pytania",
+      "inLanguage": "pl",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czy LocalVoice wysyła moje nagrania albo tekst do internetu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie. Mowę przepisuje model Whisper uruchomiony na Twoim komputerze. Do internetu aplikacja łączy się tylko wtedy, gdy klikniesz „Pobierz” przy modelu — pobiera go z Hugging Face."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy działa bez karty graficznej NVIDIA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak. Bez karty NVIDIA LocalVoice sam przechodzi na procesor. Wtedy najlepiej wybrać model small: w naszym teście 7,5-sekundowe zdanie przepisał na procesorze w 1,9 s."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dyktowanie kończy się ciszą albo pustym tekstem",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Najczęściej nagrywa nie ten mikrofon. Wybierz właściwy w panelu (Mikrofon i język). Jeśli używasz NVIDIA Broadcast, sprawdź w nim źródło mikrofonu: u nas był tam ustawiony „Stereomix” zamiast prawdziwego mikrofonu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jak zmienić skrót klawiszowy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W panelu: Skrót klawiszowy → Zmień, a potem naciśnij i puść nowe klawisze (od jednego do trzech). Dobrze sprawdzają się klawisze, których na co dzień nie używasz, np. Prawy Ctrl, F9 albo Ctrl + Win. Esc jest zarezerwowany do anulowania."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Co się dzieje z tym, co miałem w schowku?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LocalVoice wkleja tekst przez schowek, a po chwili przywraca jego poprzednią zawartość, jeśli był to tekst. Gdy w schowku był obrazek albo plik, zostanie w nim podyktowany tekst."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tekst nie wkleił się w programie, w którym stał kursor",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Niektóre programy (np. uruchomione jako administrator albo gry) nie przyjmują wklejania z innych aplikacji. Ostatnie dyktowanie zawsze jest w panelu w sekcji „Ostatnie” — kliknij „Kopiuj” i wklej ręcznie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gdzie leżą modele i jak je usunąć?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "W zwykłej pamięci podręcznej Hugging Face: %USERPROFILE%\\.cache\\huggingface\\hub, w folderach models--…faster-whisper…. Usunięcie folderu usuwa model; LocalVoice zaproponuje wtedy jego ponowne pobranie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Czy mogę dyktować po angielsku?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tak. W panelu przełącz język na „Wykryj sam” — Whisper rozpozna język po pierwszych sekundach nagrania. Przy samym polskim zostaw „Polski”: rozpoznawanie jest wtedy pewniejsze."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ile to kosztuje?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nic. LocalVoice jest darmowy, z otwartym kodem na licencji Apache 2.0. Modele Whisper są udostępnione na licencji MIT."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="page">
+
+<nav class="outline" id="konspekt" aria-label="Spis treści">
+  <span class="outline-title">Spis treści</span>
+  <ol>
+    <li><a href="#start">Na początek</a></li>
+    <li><a href="#jak-dziala">Jak to działa</a></li>
+    <li><a href="#funkcje">Co potrafi</a></li>
+    <li><a href="#modele">Modele Whisper</a></li>
+    <li><a href="#aplikacja">Panel aplikacji</a></li>
+    <li><a href="#prywatnosc">Prywatność</a></li>
+    <li><a href="#wymagania">Czego potrzebujesz</a></li>
+    <li><a href="#instalacja">Instalacja krok po kroku</a>
+      <ol>
+        <li><a href="#krok-1"><span class="n">1</span>uv i Node.js</a></li>
+        <li><a href="#krok-2"><span class="n">2</span>Wiadomość dla AI</a></li>
+        <li><a href="#krok-3"><span class="n">3</span>Pobierz model</a></li>
+        <li><a href="#krok-4"><span class="n">4</span>Pierwsze dyktowanie</a></li>
+      </ol>
+    </li>
+    <li><a href="#pytania">Pytania</a></li>
+  </ol>
+</nav>
+<button class="toc-btn" type="button" aria-controls="konspekt" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>Spis treści</button>
+
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="top-btn" href="https://danielbaranowski.pl" target="_blank" rel="noopener">Autor: <b>Daniel Baranowski</b></a>
+    <a class="top-btn" href="https://github.com/baranowskiconsulting/localvoice_budujemyai" target="_blank" rel="noopener" title="Kod aplikacji na GitHubie"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>RepoGithub</a>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="start">
+    <div class="hero-text">
+      <span class="znak"><span class="fala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>BudujemyAI LocalVoice · dyktowanie</span>
+      <h1>Mówisz zamiast pisać.<br> Tekst sam wpada tam, gdzie stoi kursor.</h1>
+      <p class="lead">Mała aplikacja na Windows: przytrzymujesz <kbd>Prawy Ctrl</kbd>, mówisz, puszczasz — a podyktowany tekst wkleja się do Worda, przeglądarki, maila czy Slacka. Mowę przepisuje Whisper na Twoim komputerze. Nic nie idzie do chmury.</p>
+      <div class="facts">
+        <span class="chip">Whisper large-v3 · turbo · small</span>
+        <span class="chip">100% lokalnie</span>
+        <span class="chip">karta NVIDIA albo procesor</span>
+        <span class="chip">Windows 10 / 11</span>
+        <span class="chip">za darmo · Apache 2.0</span>
+      </div>
+      <div class="cta">
+        <a class="btn-main" href="#instalacja">Jak zainstalować</a>
+        <a class="btn-alt" href="https://github.com/baranowskiconsulting/localvoice_budujemyai" target="_blank" rel="noopener">Kod na GitHubie</a>
+      </div>
+    </div>
+    <figure class="monitor" style="margin:0" aria-label="Dyktowanie do dokumentu: plakietka Słucham na dole ekranu">
+      <div class="monitor-bar"><span>DOKUMENT · kursor tutaj</span><span class="rec">● SŁUCHAM</span></div>
+      <div class="doc">
+        <span class="t">Notatka ze spotkania</span>
+        <i class="l"></i><i class="m"></i><i class="s"></i>
+        <span><span class="nowy">Klient chce wdrożyć asystenta AI do obsługi zamówień jeszcze w tym kwartale.</span><span class="kursor"></span></span>
+        <i class="m"></i>
+        <span class="pigulka" aria-hidden="true"><span class="k"></span>Słucham<span class="w"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="c">0:04</span></span>
+      </div>
+      <figcaption class="caption" style="color:#b3bfd3">Plakietka na dole ekranu pokazuje, że LocalVoice słucha. Po puszczeniu klawisza tekst pojawia się przy kursorze.</figcaption>
+    </figure>
+  </header>
+
+  <!-- JAK DZIAŁA -->
+  <section id="jak-dziala" aria-labelledby="h-jak">
+    <div class="sec-head">
+      <span class="eyebrow">Jak to działa</span>
+      <h2 id="h-jak">Trzy ruchy, w każdym programie</h2>
+      <p class="lead">Nie przełączasz okien i niczego nie kopiujesz. Kursor stoi tam, gdzie ma trafić tekst — reszta dzieje się sama.</p>
+    </div>
+    <div class="ruch">
+      <div class="card"><span class="k">wciśnij i trzymaj</span><h3>Przytrzymaj skrót</h3><p>Domyślnie <kbd>Prawy Ctrl</kbd>. Na dole ekranu pojawia się plakietka „Słucham” z falą głosu i licznikiem czasu.</p></div>
+      <div class="card"><span class="k">mów normalnie</span><h3>Mów</h3><p>Zdanie, akapit, notatka ze spotkania. Whisper sam stawia kropki i przecinki, a krótkie pauzy mu nie przeszkadzają.</p></div>
+      <div class="card"><span class="k">puść</span><h3>Puść — tekst się wkleja</h3><p>Po chwili tekst pojawia się tam, gdzie stoi kursor. Rozmyśliłeś się w trakcie? <kbd>Esc</kbd> anuluje i nic się nie wklei.</p></div>
+    </div>
+  </section>
+
+  <!-- FUNKCJE -->
+  <section id="funkcje" aria-labelledby="h-funkcje">
+    <div class="sec-head">
+      <span class="eyebrow">Co potrafi</span>
+      <h2 id="h-funkcje">Wszystko, czego potrzeba do dyktowania, i nic więcej</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card"><span class="k">modele</span><h3>Trzy modele Whisper</h3><p>large-v3 (najdokładniejszy), large-v3-turbo (szybszy) i small (lekki). Każdy pobierasz jednym przyciskiem, z paskiem postępu.</p></div>
+      <div class="card"><span class="k">tryb auto</span><h3>Sam dobiera model</h3><p>Auto używa large-v3-turbo. Gdy na dysku brakuje na niego miejsca, bierze small i mówi, ile miejsca zostało.</p></div>
+      <div class="card"><span class="k">skrót</span><h3>Twój własny skrót</h3><p>Klikasz „Zmień” i naciskasz klawisze: np. <kbd>F9</kbd> albo <kbd>Ctrl</kbd> + <kbd>Win</kbd>. Klawisz skrótu nie wpisuje się do dokumentu.</p></div>
+      <div class="card"><span class="k">zapis</span><h3>Każda transkrypcja w pliku</h3><p>Po włączeniu zapisu każde dyktowanie trafia do osobnego pliku <code>.txt</code> z datą i godziną w nazwie, w folderze, który wybierzesz.</p></div>
+      <div class="card"><span class="k">autostart</span><h3>Startuje z Windowsem</h3><p>Jeden przełącznik: po zalogowaniu LocalVoice czeka schowany w zasobniku, a skrót od razu działa.</p></div>
+      <div class="card"><span class="k">schowek</span><h3>Schowek wraca na miejsce</h3><p>Tekst wkleja się przez schowek, a potem LocalVoice przywraca to, co w nim miałeś. Ostatnie dyktowania możesz skopiować z panelu.</p></div>
+    </div>
+  </section>
+
+  <!-- MODELE -->
+  <section id="modele" aria-labelledby="h-modele">
+    <div class="sec-head">
+      <span class="eyebrow">Modele Whisper</span>
+      <h2 id="h-modele">Który model wybrać</h2>
+      <p class="lead">Czasy z naszego testu: polskie zdanie trwające 7,5 s, karta RTX 5060 Ti. Model zostaje w pamięci, więc tyle trwa każde kolejne dyktowanie, nie tylko pierwsze.</p>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Model</th><th>Rozmiar</th><th>Kiedy</th><th>Przepisanie zdania</th></tr></thead>
+        <tbody>
+          <tr><td><b>large-v3</b></td><td>3 GB</td><td>gdy liczy się każde słowo: nazwy, terminy, długie zdania</td><td><span class="pill ok">0,70 s</span></td></tr>
+          <tr class="ours"><td><b>large-v3-turbo</b> · tryb Auto</td><td>1,6 GB</td><td>na co dzień: dokładność bliska large-v3, mniejszy rozmiar</td><td><span class="pill ok">0,66 s</span></td></tr>
+          <tr><td><b>small</b></td><td>0,5 GB</td><td>mało miejsca na dysku albo komputer bez karty NVIDIA</td><td><span class="pill ok">0,30 s</span> · procesor <span class="pill warn">1,9 s</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">W tym teście wszystkie trzy modele przepisały zdanie słowo w słowo, z polskimi znakami i interpunkcją. Bez karty NVIDIA LocalVoice sam przechodzi na procesor — działa wolniej, ale działa.</p>
+  </section>
+
+  <!-- APLIKACJA -->
+  <section id="aplikacja" aria-labelledby="h-aplikacja">
+    <div class="sec-head">
+      <span class="eyebrow">Panel aplikacji</span>
+      <h2 id="h-aplikacja">Wszystkie ustawienia w jednym wąskim oknie</h2>
+      <p class="lead">Panel otwierasz z ikony na pulpicie albo w zasobniku. Zamknięcie okna chowa go do zasobnika — skrót działa dalej.</p>
+    </div>
+    <div class="app-row">
+      <img class="zrzut" src="/img/panel.png" width="400" height="946" alt="Panel LocalVoice: stan Gotowy, wybór modelu Auto, large-v3, turbo i small, skrót Prawy Ctrl, mikrofon, język, zapis transkrypcji i autostart" loading="lazy">
+      <ol class="legend">
+        <li><div><b>Stan</b><p>Gotowy, Słucham, Przepisuję. Pod spodem: który model pracuje i czy na karcie graficznej, czy na procesorze.</p></div></li>
+        <li><div><b>Model Whisper</b><p>Auto, large-v3, turbo albo small. Przy każdym modelu widać, czy jest pobrany, a przy niepobranym jest przycisk „Pobierz” z paskiem postępu. Niżej: wolne miejsce na dysku.</p></div></li>
+        <li><div><b>Skrót klawiszowy</b><p>„Zmień” i naciskasz nową kombinację: od jednego do trzech klawiszy. <kbd>Esc</kbd> jest zarezerwowany do anulowania.</p></div></li>
+        <li><div><b>Mikrofon i język</b><p>Domyślny mikrofon Windows albo wybrany z listy. Język: polski albo „wykryj sam”, gdy dyktujesz po angielsku.</p></div></li>
+        <li><div><b>Zapis transkrypcji</b><p>Przełącznik i folder. Każde dyktowanie to osobny plik, np. <code>2026-12-30 14-05-33.txt</code>. Nic nie jest nadpisywane.</p></div></li>
+        <li><div><b>Uruchamianie</b><p>„Uruchamiaj z Windowsem”: LocalVoice startuje schowany w zasobniku. Wyłączysz go tu albo w Menedżerze zadań.</p></div></li>
+        <li><div><b>Ostatnie</b><p>Pięć ostatnich dyktowań z przyciskiem „Kopiuj” — gdy kursor stał w złym miejscu albo program nie przyjął wklejenia.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PRYWATNOŚĆ -->
+  <section id="prywatnosc" aria-labelledby="h-prywatnosc">
+    <div class="sec-head">
+      <span class="eyebrow">Prywatność</span>
+      <h2 id="h-prywatnosc">Twój głos nie wychodzi z komputera</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card"><span class="k">bez chmury</span><h3>Whisper działa u Ciebie</h3><p>Nagranie i tekst powstają na Twoim komputerze. LocalVoice nie wysyła ich nigdzie i nie ma żadnej analityki. Internet jest potrzebny tylko do pobrania modelu.</p></div>
+      <div class="card"><span class="k">mikrofon</span><h3>Słucha tylko, gdy trzymasz klawisz</h3><p>Mikrofon otwiera się po wciśnięciu skrótu i zamyka po puszczeniu. Nagranie żyje w pamięci, nie zapisuje się na dysk.</p></div>
+      <div class="card"><span class="k">nagrania ekranu</span><h3>Plakietka nie trafia do nagrań</h3><p>Plakietka „Słucham” jest niewidoczna dla OBS i innych nagrywarek ekranu, więc możesz dyktować w trakcie nagrywania szkolenia.</p></div>
+    </div>
+    <p class="caption">Szczegóły: <a href="/polityka-prywatnosci">polityka prywatności</a> i <a href="/regulamin">regulamin</a>.</p>
+  </section>
+
+  <!-- WYMAGANIA -->
+  <section id="wymagania" aria-labelledby="h-wymagania">
+    <div class="sec-head">
+      <span class="eyebrow">Czego potrzebujesz</span>
+      <h2 id="h-wymagania">Wymagania</h2>
+    </div>
+    <div class="req">
+      <div><b>Windows 10 lub 11</b><span>64-bitowy</span></div>
+      <div><b>Mikrofon</b><span>wbudowany, słuchawki albo kamera z mikrofonem</span></div>
+      <div><b>Karta NVIDIA (zalecana)</b><span>sterownik z CUDA 12; bez niej działa procesor, wolniej</span></div>
+      <div><b>Miejsce na dysku</b><span>0,5–5,2 GB na modele + ok. 1,5 GB na aplikację</span></div>
+      <div><b>uv i Node.js 24</b><span>do instalacji; asystent AI zrobi to za Ciebie</span></div>
+      <div><b>Internet raz</b><span>do pobrania aplikacji i modelu; potem działa bez sieci</span></div>
+    </div>
+  </section>
+
+  <!-- INSTALACJA -->
+  <section id="instalacja" aria-labelledby="h-instalacja">
+    <div class="sec-head">
+      <span class="eyebrow">Instalacja krok po kroku</span>
+      <h2 id="h-instalacja">Od zera do pierwszego dyktowania w kwadrans</h2>
+      <p class="lead">Najprościej oddać instalację asystentowi AI z dostępem do Twoich plików, np. Claude Code. Przy każdym kroku jest napisane, kto go robi.</p>
+    </div>
+
+    <ol class="steps">
+
+      <li class="step" id="krok-1">
+      <div class="num" aria-hidden="true"></div>
+      <div class="body">
+        <span class="who">Robisz <b>Ty</b> albo <b>AI</b> za Twoją zgodą</span>
+        <h3>Zainstaluj uv i Node.js 24</h3>
+        <p>uv instaluje Pythona dla silnika rozpoznawania mowy, a Node.js — okno aplikacji. W PowerShellu: <code>winget install astral-sh.uv</code> oraz <code>winget install OpenJS.NodeJS</code>. Potem zamknij i otwórz PowerShella na nowo.</p>
+      </div>
+      </li>
+
+      <li class="step" id="krok-2">
+      <div class="num" aria-hidden="true"></div>
+      <div class="body">
+        <span class="who">Robisz <b>Ty</b>, resztę robi <b>AI</b></span>
+        <h3>Wyślij swojemu AI link do repozytorium</h3>
+        <p>Kod leży w publicznym repozytorium <a href="https://github.com/baranowskiconsulting/localvoice_budujemyai" target="_blank" rel="noopener">localvoice_budujemyai</a>. Wklej asystentowi tę wiadomość.</p>
+        <div class="prompt">
+          <div class="prompt-bar"><span>wiadomość do asystenta AI</span><button class="copy" type="button" id="kopiuj-prompt">Kopiuj</button></div>
+<pre id="prompt-tresc">Chcę dyktować na Windows lokalnie, bez chmury. Sklonuj repozytorium
+https://github.com/baranowskiconsulting/localvoice_budujemyai
+do C:\dev\localvoice_budujemyai i przeczytaj README.md oraz CLAUDE.md.
+
+Proszę:
+1. Sprawdź, czy mam uv i Node.js 24 (jeśli nie, powiedz, jak je zainstalować).
+2. Uruchom narzedzia\instaluj.ps1 (Python 3.13 w .venv i Electron).
+3. Uruchom testy:
+   .venv\Scripts\python -m unittest discover -s testy
+   node --test "testy/**/*.test.js"
+4. Utwórz skrót "LocalVoice" na pulpicie
+   (narzedzia\skrot-na-pulpicie.ps1).
+5. Powiedz mi, kiedy mam uruchomić LocalVoice i pobrać model.
+
+Zasady: nie nagrywaj mojego mikrofonu i nie czytaj folderu
+z transkrypcjami. Test głosem zrobię sam.</pre>
+        </div>
+        <div class="note tip"><b>Wolisz sam?</b><span>W PowerShellu: <code>git clone https://github.com/baranowskiconsulting/localvoice_budujemyai C:\dev\localvoice_budujemyai</code>, potem w tym folderze <code>powershell -ExecutionPolicy Bypass -File narzedzia\instaluj.ps1</code> i <code>powershell -ExecutionPolicy Bypass -File narzedzia\skrot-na-pulpicie.ps1</code>.</span></div>
+      </div>
+      </li>
+
+      <li class="step" id="krok-3">
+      <div class="num" aria-hidden="true"></div>
+      <div class="body">
+        <span class="who">Robisz <b>Ty</b></span>
+        <h3>Uruchom LocalVoice i pobierz model</h3>
+        <div class="clicks"><span class="btn">LocalVoice na pulpicie</span><span class="arr">→</span><span class="btn">Model Whisper</span><span class="arr">→</span><span class="btn">Pobierz</span></div>
+        <p>Na początek wystarczy large-v3-turbo (1,6 GB, kilkanaście sekund do kilku minut, zależnie od łącza). Gdy pasek dojdzie do końca, stan zmieni się na „Gotowy”. Model pobrany wcześniej przez inny program na faster-whisper zostanie użyty bez ponownego pobierania.</p>
+      </div>
+      </li>
+
+      <li class="step" id="krok-4">
+      <div class="num" aria-hidden="true"></div>
+      <div class="body">
+        <span class="who">Robisz <b>Ty</b></span>
+        <h3>Pierwsze dyktowanie</h3>
+        <div class="clicks"><span class="btn">kliknij w pole tekstowe</span><span class="arr">→</span><span class="btn">przytrzymaj Prawy Ctrl</span><span class="arr">→</span><span class="btn">mów</span><span class="arr">→</span><span class="btn">puść</span></div>
+        <p>Otwórz Notatnik albo nowy mail, przytrzymaj <kbd>Prawy Ctrl</kbd>, powiedz zdanie i puść. Na koniec włącz w panelu „Uruchamiaj z Windowsem”, żeby LocalVoice był zawsze pod ręką.</p>
+        <div class="note warn"><b>Plakietka pokazuje „Słucham”, ale tekst nie przychodzi?</b><span>Sprawdź w panelu, który mikrofon jest wybrany, i czy Windows go słyszy: Ustawienia → System → Dźwięk → Wejście. Więcej w pytaniach niżej.</span></div>
+      </div>
+      </li>
+
+    </ol>
+  </section>
+
+  <!-- PYTANIA -->
+  <section id="pytania" aria-labelledby="h-faq">
+    <div class="sec-head">
+      <span class="eyebrow">Pytania</span>
+      <h2 id="h-faq">Najczęstsze pytania</h2>
+    </div>
+    <div class="faq">
+<details><summary>Czy LocalVoice wysyła moje nagrania albo tekst do internetu?</summary><div class="a">Nie. Mowę przepisuje model Whisper uruchomiony na Twoim komputerze. Do internetu aplikacja łączy się tylko wtedy, gdy klikniesz „Pobierz” przy modelu — pobiera go z Hugging Face.</div></details>
+<details><summary>Czy działa bez karty graficznej NVIDIA?</summary><div class="a">Tak. Bez karty NVIDIA LocalVoice sam przechodzi na procesor. Wtedy najlepiej wybrać model small: w naszym teście 7,5-sekundowe zdanie przepisał na procesorze w 1,9 s.</div></details>
+<details><summary>Dyktowanie kończy się ciszą albo pustym tekstem</summary><div class="a">Najczęściej nagrywa nie ten mikrofon. Wybierz właściwy w panelu (Mikrofon i język). Jeśli używasz NVIDIA Broadcast, sprawdź w nim źródło mikrofonu: u nas był tam ustawiony „Stereomix” zamiast prawdziwego mikrofonu.</div></details>
+<details><summary>Jak zmienić skrót klawiszowy?</summary><div class="a">W panelu: Skrót klawiszowy → Zmień, a potem naciśnij i puść nowe klawisze (od jednego do trzech). Dobrze sprawdzają się klawisze, których na co dzień nie używasz, np. Prawy Ctrl, F9 albo Ctrl + Win. Esc jest zarezerwowany do anulowania.</div></details>
+<details><summary>Co się dzieje z tym, co miałem w schowku?</summary><div class="a">LocalVoice wkleja tekst przez schowek, a po chwili przywraca jego poprzednią zawartość, jeśli był to tekst. Gdy w schowku był obrazek albo plik, zostanie w nim podyktowany tekst.</div></details>
+<details><summary>Tekst nie wkleił się w programie, w którym stał kursor</summary><div class="a">Niektóre programy (np. uruchomione jako administrator albo gry) nie przyjmują wklejania z innych aplikacji. Ostatnie dyktowanie zawsze jest w panelu w sekcji „Ostatnie” — kliknij „Kopiuj” i wklej ręcznie.</div></details>
+<details><summary>Gdzie leżą modele i jak je usunąć?</summary><div class="a">W zwykłej pamięci podręcznej Hugging Face: %USERPROFILE%\.cache\huggingface\hub, w folderach models--…faster-whisper…. Usunięcie folderu usuwa model; LocalVoice zaproponuje wtedy jego ponowne pobranie.</div></details>
+<details><summary>Czy mogę dyktować po angielsku?</summary><div class="a">Tak. W panelu przełącz język na „Wykryj sam” — Whisper rozpozna język po pierwszych sekundach nagrania. Przy samym polskim zostaw „Polski”: rozpoznawanie jest wtedy pewniejsze.</div></details>
+<details><summary>Ile to kosztuje?</summary><div class="a">Nic. LocalVoice jest darmowy, z otwartym kodem na licencji Apache 2.0. Modele Whisper są udostępnione na licencji MIT.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <nav aria-label="Stopka">
+      <a href="/polityka-prywatnosci">Polityka prywatności</a>
+      <a href="/regulamin">Regulamin</a>
+      <a href="https://github.com/baranowskiconsulting/localvoice_budujemyai" target="_blank" rel="noopener">Kod na GitHubie</a>
+      <a href="https://budujemyai.pl" target="_blank" rel="noopener">BudujemyAI</a>
+    </nav>
+    <p>Autor: <a href="https://danielbaranowski.pl" target="_blank" rel="noopener">Daniel Baranowski</a>, twórca <a href="https://budujemyai.pl" target="_blank" rel="noopener">BudujemyAI</a>. LocalVoice · Whisper (faster-whisper) + aplikacja na pulpit. Zbudowane z Claude w grudniu 2026. Licencja Apache 2.0.</p>
+  </footer>
+</div>
+</div>
+
+<script src="/strona.js" defer></script>
+</body>
+</html>

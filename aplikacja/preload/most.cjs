@@ -6,7 +6,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 const KANALY = new Set([
-  'stan:pobierz', 'ustaw', 'model:pobierz', 'skrot:lap', 'odswiez', 'folder:wybierz', 'folder:otworz', 'plik:pokaz', 'kopiuj',
+  'stan:pobierz', 'ustaw', 'model:pobierz', 'skrot:lap', 'odswiez', 'folder:wybierz', 'folder:otworz', 'plik:pokaz', 'kopiuj', 'autostart:ustaw',
 ]);
 const ZDARZENIA = new Set(['zdarzenie', 'ustawienia', 'plakietka', 'poziom']);
 

@@ -212,6 +212,9 @@ $('jezyk-segment').addEventListener('click', (e) => {
 $('mikrofon').addEventListener('change', (e) => ustaw({ mikrofon: e.target.value }));
 $('mikrofon').addEventListener('focus', () => lv.wywolaj('odswiez'));
 $('zapis').addEventListener('change', (e) => ustaw({ zapis: e.target.checked }));
+$('autostart').addEventListener('change', async (e) => {
+  e.target.checked = Boolean(await lv.wywolaj('autostart:ustaw', { wlacz: e.target.checked }));
+});
 $('folder-zmien').addEventListener('click', async () => { ustawienia = await lv.wywolaj('folder:wybierz'); pokazUstawienia(); });
 $('folder-otworz').addEventListener('click', () => lv.wywolaj('folder:otworz'));
 $('skrot-zmien').addEventListener('click', () => lapSkrot(!lapie));
@@ -228,5 +231,6 @@ if (m) {
   if (m.mikrofony) pokazMikrofony(m.mikrofony.lista);
   pokazUstawienia();
   pokazStan(m.stan);
+  $('autostart').checked = Boolean(m.autostart);
   pokazHistorie();
 }

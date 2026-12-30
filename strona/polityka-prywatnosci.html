@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polityka prywatności | LocalVoice BudujemyAI</title>
+<meta name="description" content="Jak LocalVoice obchodzi się z Twoim głosem i tekstem: dyktowanie działa w całości na Twoim komputerze, a do internetu trafia tylko pobieranie modeli.">
+<link rel="canonical" href="https://localvoice.budujemyai.pl/polityka-prywatnosci">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="stylesheet" href="/styl.css">
+</head>
+<body>
+<main class="prawne">
+  <div class="gora">
+    <a class="marka" href="/"><span class="fala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>LocalVoice BudujemyAI</a>
+    <a class="top-btn" href="/">← Wróć do strony</a>
+  </div>
+
+  <article>
+    <h1>Polityka prywatności LocalVoice</h1>
+    <p class="wersja">Wersja 1.0 · obowiązuje od 30 grudnia 2026 r.</p>
+
+    <div class="skrot">
+      <b>W skrócie:</b>
+      <ul>
+        <li>Twój głos, nagrania i podyktowany tekst nie opuszczają Twojego komputera. Mowę przepisuje model Whisper uruchomiony u Ciebie.</li>
+        <li>Aplikacja nie ma kont, analityki, reklam ani telemetrii. Nie wysyła mi niczego.</li>
+        <li>Do internetu aplikacja łączy się tylko wtedy, gdy klikniesz „Pobierz” przy modelu (Hugging Face).</li>
+        <li>Ta strona nie używa cookies ani skryptów i czcionek z innych serwisów. Jedyne dane, które mogą do mnie trafić, to techniczne logi serwera strony i Twoje wiadomości e-mail, jeśli do mnie napiszesz.</li>
+      </ul>
+    </div>
+
+    <h2>1. Jak to działa</h2>
+    <p>Opisuję to wprost, żebyś wiedział, co dzieje się z Twoim głosem.</p>
+    <ul>
+      <li><b>Instalujesz aplikację u siebie.</b> Kod pobierasz z publicznego repozytorium na GitHubie, a potrzebne biblioteki z ich zwykłych źródeł (PyPI, npm). Tak samo jak przy każdym programie z internetu, te serwisy widzą zwykłe dane pobierania, np. Twój adres IP. Ja ich nie dostaję.</li>
+      <li><b>Pobierasz model.</b> Gdy klikniesz „Pobierz”, aplikacja pobiera wybrany model Whisper z serwisu Hugging Face (huggingface.co) i zapisuje go w folderze <code>%USERPROFILE%\.cache\huggingface\hub</code>. Hugging Face widzi zwykłe dane pobierania. Aplikacja nie wysyła mu niczego o Tobie ani o tym, co dyktujesz.</li>
+      <li><b>Dyktujesz.</b> Mikrofon otwiera się dopiero po wciśnięciu skrótu i zamyka po jego puszczeniu. Nagranie jest trzymane tylko w pamięci komputera, nie zapisuje się na dysku i znika po przepisaniu.</li>
+      <li><b>Tekst trafia tam, gdzie stoi kursor.</b> Aplikacja wkleja go przez schowek Windows, a potem przywraca poprzednią zawartość schowka, jeśli był w nim tekst.</li>
+    </ul>
+    <p><b>Co zostaje na Twoim komputerze:</b></p>
+    <ul>
+      <li>ustawienia aplikacji (plik <code>runtime\ustawienia.json</code> w folderze aplikacji) i dziennik techniczny (<code>runtime\silnik.log</code>). Dziennik nie zawiera nagrań ani podyktowanego tekstu;</li>
+      <li>pięć ostatnich dyktowań w panelu, tylko do zamknięcia aplikacji;</li>
+      <li>pliki <code>.txt</code> z transkrypcjami, jeśli sam włączysz zapis, w folderze, który wybierzesz. To Twoje pliki: możesz je przenieść albo usunąć w każdej chwili;</li>
+      <li>wpis autostartu w Windows, jeśli go włączysz.</li>
+    </ul>
+    <p>Możesz to sprawdzić sam: kod aplikacji jest jawny, a w trakcie dyktowania żaden proces LocalVoice nie łączy się z internetem (np. w Monitorze zasobów Windows, karta „Sieć”).</p>
+
+    <h2>2. Kto jest administratorem danych</h2>
+    <p>Administratorem danych osobowych jest Daniel Baranowski, prowadzący jednoosobową działalność gospodarczą pod firmą Daniel Baranowski (marka BudujemyAI), ul. Ludwika Zamenhofa 26/4, 58-105 Świdnica, NIP 8842837406. We wszystkich sprawach dotyczących danych napisz na <a href="mailto:ai@baranowski.consulting">ai@baranowski.consulting</a>.</p>
+    <p>Danych, które powstają w aplikacji na Twoim komputerze (głos, tekst, ustawienia), nie przetwarzam. Nie mam do nich dostępu.</p>
+
+    <h2>3. Strona localvoice.budujemyai.pl</h2>
+    <p><b>Logi serwera.</b> Stronę obsługuje firma hostingowa Vercel Inc. (440 N Barranca Ave #4133, Covina, CA 91723, USA). Jak każdy serwer WWW, przy każdym wejściu na stronę zapisuje ona techniczne informacje o zapytaniu: adres IP, datę i godzinę, adres otwartego pliku strony, rodzaj przeglądarki i systemu oraz kod odpowiedzi serwera.</p>
+    <ul>
+      <li><b>Cel:</b> dostarczenie strony, bezpieczeństwo, wykrywanie nadużyć i błędów.</li>
+      <li><b>Podstawa:</b> mój prawnie uzasadniony interes w zapewnieniu działania i bezpieczeństwa strony (art. 6 ust. 1 lit. f RODO).</li>
+      <li><b>Jak długo:</b> przez okres przechowywania logów ustalony przez dostawcę hostingu dla mojego planu, nie dłużej niż jest to potrzebne do celów wyżej. Nie łączę logów z innymi danymi i nie używam ich do śledzenia ani profilowania.</li>
+      <li><b>Kto przetwarza:</b> Vercel Inc. jako podmiot przetwarzający w moim imieniu, na podstawie umowy powierzenia (Data Processing Addendum).</li>
+      <li><b>Przekazanie poza EOG:</b> Vercel jest firmą z USA i dane mogą trafiać do USA. Podstawą jest decyzja Komisji Europejskiej o odpowiednim stopniu ochrony w ramach EU-US Data Privacy Framework (Vercel deklaruje certyfikację) oraz standardowe klauzule umowne zatwierdzone przez Komisję, zawarte w umowie powierzenia. Kopię zabezpieczeń możesz dostać, pisząc do mnie.</li>
+    </ul>
+    <p><b>Cookies.</b> Strona nie używa cookies ani pamięci przeglądarki.</p>
+    <p><b>Bez zewnętrznych usług.</b> Strona nie korzysta z Google Analytics ani innej analityki, pikseli reklamowych, czcionek z Google Fonts ani skryptów z innych serwisów. Czcionki (Inter, JetBrains Mono) są wysyłane z tego samego serwera co strona. Linki do innych stron (np. GitHub, budujemyai.pl, uodo.gov.pl) prowadzą do serwisów, które mają własne zasady prywatności; dostają one Twoje dane dopiero wtedy, gdy w taki link klikniesz.</p>
+
+    <h2>4. Kontakt e-mail</h2>
+    <p>Jeśli napiszesz do mnie (np. z pytaniem albo zgłoszeniem błędu), przetwarzam Twój adres e-mail i to, co podasz w wiadomości.</p>
+    <ul>
+      <li><b>Cel i podstawa:</b> odpowiedź i prowadzenie korespondencji — mój prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).</li>
+      <li><b>Jak długo:</b> do zakończenia sprawy, a potem nie dłużej niż 2 lata od ostatniego kontaktu, chyba że przepisy wymagają dłużej albo wcześniej poprosisz o usunięcie.</li>
+      <li><b>Kto przetwarza:</b> skrzynka pocztowa działa w Google Workspace (Google Cloud Poland sp. z o.o., Warszawa, w grupie Google z USA). Przekazanie danych do USA opiera się na EU-US Data Privacy Framework i standardowych klauzulach umownych.</li>
+      <li>Podanie danych jest dobrowolne, ale bez adresu e-mail nie mogę odpowiedzieć.</li>
+    </ul>
+    <p>Zgłoszenia na GitHubie (Issues) publikujesz w serwisie GitHub na jego zasadach. Są widoczne publicznie, więc nie wklejaj tam swoich transkrypcji ani danych osobowych.</p>
+
+    <h2>5. Czego nie robię</h2>
+    <ul>
+      <li>Nie słyszę, nie widzę, nie zbieram i nie przechowuję tego, co dyktujesz.</li>
+      <li>Nie sprzedaję danych i nie udostępniam ich innym firmom do ich własnych celów.</li>
+      <li>Nie podejmuję wobec Ciebie zautomatyzowanych decyzji i nie profiluję Cię.</li>
+      <li>Nie zapisuję Cię na newsletter ani do żadnej listy w związku z korzystaniem z aplikacji.</li>
+    </ul>
+
+    <h2>6. Twoje prawa</h2>
+    <p>Masz prawo do dostępu do swoich danych i ich kopii, sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia danych w przypadkach przewidzianych w RODO. Masz też prawo do sprzeciwu wobec przetwarzania opartego na moim prawnie uzasadnionym interesie, z przyczyn związanych z Twoją szczególną sytuacją. Napisz na <a href="mailto:ai@baranowski.consulting">ai@baranowski.consulting</a>, a odpowiem w ciągu miesiąca. W przypadku logów serwera pamiętaj, że nie wiem, który wpis dotyczy Ciebie, więc do takiej prośby podaj adres IP i przybliżony czas wizyty.</p>
+    <p>Możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych, ul. Stanisława Moniuszki 1A, 00-014 Warszawa, <a href="https://uodo.gov.pl" target="_blank" rel="noopener">uodo.gov.pl</a>.</p>
+
+    <h2>7. Zmiany polityki</h2>
+    <p>Jeśli zmieni się sposób działania strony albo aplikacji, zaktualizuję tę politykę i podam na górze nową wersję i datę.</p>
+  </article>
+
+  <footer>
+    <nav aria-label="Stopka"><a href="/">LocalVoice</a><a href="/regulamin">Regulamin</a><a href="https://github.com/baranowskiconsulting/localvoice_budujemyai" target="_blank" rel="noopener">Kod na GitHubie</a></nav>
+    <p>Daniel Baranowski (BudujemyAI) · ul. Ludwika Zamenhofa 26/4, 58-105 Świdnica · NIP 8842837406 · <a href="mailto:ai@baranowski.consulting">ai@baranowski.consulting</a></p>
+  </footer>
+</main>
+</body>
+</html>

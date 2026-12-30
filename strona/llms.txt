@@ -1,0 +1,19 @@
+# LocalVoice BudujemyAI
+
+> Darmowa aplikacja na Windows 10/11 do dyktowania lokalnie na Whisperze: przytrzymaj skrót (domyślnie Prawy Ctrl), mów, puść — tekst wkleja się tam, gdzie stoi kursor. Mowa i tekst nie opuszczają komputera. Autor: Daniel Baranowski (BudujemyAI). Licencja Apache 2.0.
+
+## Najważniejsze
+- Modele Whisper (faster-whisper): large-v3 (3 GB, najdokładniejszy), large-v3-turbo (1,6 GB, tryb Auto), small (0,5 GB, gdy brak miejsca na dysku). Pobieranie jednym przyciskiem z Hugging Face.
+- Karta NVIDIA (CUDA 12, float16) albo procesor (int8). Test: polskie zdanie 7,5 s — turbo 0,66 s, large-v3 0,70 s, small 0,30 s na RTX 5060 Ti; small na procesorze 1,9 s.
+- Skrót „przytrzymaj, żeby mówić”: wciśnięty słucha, puszczony przepisuje i wkleja, Esc anuluje. Skrót do zmiany (1–3 klawisze).
+- Zapis każdej transkrypcji do osobnego pliku .txt z datą i godziną w wybranym folderze (opcjonalnie).
+- Autostart z Windowsem (schowany w zasobniku), wybór mikrofonu, język polski albo wykrywany, przywracanie schowka po wklejeniu.
+- Budowa: panel Electron 45 + silnik Python 3.13 (faster-whisper, sounddevice, pynput); instalacja przez uv i Node.js 24.
+
+## Linki
+- Strona: https://localvoice.budujemyai.pl/
+- Kod: https://github.com/baranowskiconsulting/localvoice_budujemyai
+- Instalacja krok po kroku: https://localvoice.budujemyai.pl/#instalacja
+- Polityka prywatności: https://localvoice.budujemyai.pl/polityka-prywatnosci
+- Regulamin: https://localvoice.budujemyai.pl/regulamin
+- Autor: https://danielbaranowski.pl/

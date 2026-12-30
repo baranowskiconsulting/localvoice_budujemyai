@@ -50,3 +50,11 @@ export function zapisz(plik, ustawienia) {
   fs.writeFileSync(tymczasowy, `${JSON.stringify(ustawienia, null, 2)}\n`);
   fs.renameSync(tymczasowy, plik);
 }
+
+/** Czy autostart jest włączony: wpis o tej nazwie z tym samym programem, niewyłączony w Menedżerze zadań.
+ *  Z app.getLoginItemSettings().launchItems, nie z openAtLogin: Electron 45 gubi przy odczycie argument
+ *  --ukryty i wtedy openAtLogin jest zawsze false. Czysta funkcja. */
+export function autostartWlaczony(ustawieniaLogowania, nazwa, program) {
+  return (ustawieniaLogowania?.launchItems ?? []).some((w) => w.name === nazwa && w.enabled !== false
+    && String(w.path).toLowerCase() === String(program).toLowerCase());
+}

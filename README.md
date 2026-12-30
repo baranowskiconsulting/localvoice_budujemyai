@@ -1,5 +1,7 @@
 # LocalVoice BudujemyAI
 
+Strona: **https://localvoice.budujemyai.pl** · polityka prywatności i regulamin: [/polityka-prywatnosci](https://localvoice.budujemyai.pl/polityka-prywatnosci), [/regulamin](https://localvoice.budujemyai.pl/regulamin)
+
 Dyktowanie na Windows, w całości na Twoim komputerze. **Przytrzymaj skrót, mów, puść** — tekst sam wklei się tam, gdzie stoi kursor (Word, przeglądarka, Slack, edytor kodu…). Mowę przepisuje Whisper; nic nie wychodzi do internetu.
 
 Wygląd i sposób pracy jak w [BudujemyAI Live](https://github.com/baranowskiconsulting/budujemyai-livewrapcam): wąski ciemny panel z ustawieniami i mała plakietka stanu na dole ekranu.
@@ -15,12 +17,13 @@ Wygląd i sposób pracy jak w [BudujemyAI Live](https://github.com/baranowskicon
   | `large-v3-turbo` | 1,6 GB | szybszy, używany w trybie **Auto** |
   | `small` | 0,5 GB | zapasowy — Auto bierze go, gdy na dysku brakuje miejsca na turbo |
 
-- **Karta graficzna NVIDIA**, a bez niej procesor. Na RTX 5060 Ti zdanie 5-sekundowe: turbo 0,7 s, large-v3 0,7 s, small 0,3 s (small na procesorze 1,9 s).
+- **Karta graficzna NVIDIA**, a bez niej procesor. Na RTX 5060 Ti polskie zdanie trwające 7,5 s: turbo 0,66 s, large-v3 0,70 s, small 0,30 s (small na procesorze 1,9 s).
 - **Zapis transkrypcji** (włączany przełącznikiem): osobny plik `.txt` na każde dyktowanie, nazwa z datą i godziną (`2026-12-30 14-05-33.txt`), folder do wyboru (domyślnie `Dokumenty\LocalVoice`).
 - **Język**: polski albo „wykryj sam”. **Mikrofon**: domyślny Windows albo wybrany z listy.
 - **Schowek wraca** do poprzedniej zawartości po wklejeniu (jeśli był w nim tekst).
 - Mikrofon jest otwarty tylko wtedy, gdy trzymasz skrót. Plakietka nie trafia do nagrań ekranu (OBS, LocalCam).
 - Zamknięcie okna chowa panel do zasobnika — skrót działa dalej. „Zakończ” w menu ikony w zasobniku.
+- **Autostart z Windowsem** (przełącznik „Uruchamiaj z Windowsem” w panelu): po zalogowaniu LocalVoice startuje schowany w zasobniku. To zwykły wpis w `HKCU\…\Run`, widoczny też w Menedżerze zadań → Aplikacje autostartu. Z wiersza poleceń: `electron.exe <repo> --autostart=wlacz` albo `--autostart=wylacz` (działa też, gdy aplikacja jest już uruchomiona).
 
 ## Wymagania
 
@@ -56,7 +59,8 @@ silnik/               Python 3.13 (.venv): rozmowa z panelem JSON-em w liniach (
   wklejanie.py        schowek + Ctrl+V (SendInput), przywracanie schowka
   zapis.py            pliki .txt z datą i godziną
 testy/                unittest (silnik) i node --test (panel)
-narzedzia/            instalacja i skrót na pulpicie
+narzedzia/            instalacja, skrót na pulpicie, obrazek og.png i JSON-LD strony
+strona/               strona localvoice.budujemyai.pl (Vercel): opis, instalacja, polityka prywatności, regulamin
 ```
 
 ## Testy
@@ -66,7 +70,7 @@ narzedzia/            instalacja i skrót na pulpicie
 node --test "testy/**/*.test.js"
 ```
 
-Bez mikrofonu: zmienna `LOCALVOICE_PLIK_TESTOWY=<nagranie.wav>` sprawia, że silnik po puszczeniu skrótu „słyszy” ten plik. `LOCALVOICE_ZRZUT=<folder>` zapisuje zrzuty panelu i plakietki do PNG i zamyka aplikację.
+Bez mikrofonu: zmienna `LOCALVOICE_PLIK_TESTOWY=<nagranie.wav>` sprawia, że silnik po puszczeniu skrótu „słyszy” ten plik. `LOCALVOICE_ZRZUT=<folder>` zapisuje zrzuty panelu i plakietki do PNG i zamyka aplikację (`LOCALVOICE_ZRZUT_SKALA=2` — ostre zrzuty, `LOCALVOICE_RUNTIME=<folder>` — osobne ustawienia i osobna kopia aplikacji, np. do zrzutów na stronę).
 
 ## Licencja
 

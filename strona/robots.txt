@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://localvoice.budujemyai.pl/sitemap.xml

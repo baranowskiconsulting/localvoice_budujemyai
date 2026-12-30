@@ -15,7 +15,8 @@ import { Silnik } from './silnik.js';
 import * as U from './ustawienia.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const RUNTIME = path.join(REPO, 'runtime');
+// LOCALVOICE_RUNTIME: inny folder ustawień i dziennika (np. zrzuty do strony z ustawieniami domyślnymi).
+const RUNTIME = process.env.LOCALVOICE_RUNTIME ? path.resolve(process.env.LOCALVOICE_RUNTIME) : path.join(REPO, 'runtime');
 const PLIK_USTAWIEN = path.join(RUNTIME, 'ustawienia.json');
 const PRELOAD = path.join(REPO, 'aplikacja', 'preload', 'most.cjs');
 const IKONA = path.join(REPO, 'aplikacja', 'zasoby', 'localvoice.ico');
@@ -25,11 +26,15 @@ const HISTORIA = 5;
 
 protocol.registerSchemesAsPrivileged([{ scheme: SCHEMAT, privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 
+// Osobny folder ustawień = osobna kopia aplikacji (własne dane Electrona, własna blokada jednej kopii).
+if (process.env.LOCALVOICE_RUNTIME) app.setPath('userData', path.join(RUNTIME, 'electron'));
+
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.setAppUserModelId('pl.budujemyai.localvoice');
-  app.on('second-instance', () => pokazPanel());
+  // Druga kopia przekazuje argumenty działającej: samo --autostart=… zmienia autostart bez pokazywania panelu.
+  app.on('second-instance', (_e, argv) => { if (!argumentAutostartu(argv)) pokazPanel(); });
   app.whenReady().then(start);
 }
 
@@ -178,6 +183,30 @@ function zmienUstawienia(nowe) {
   return ustawienia;
 }
 
+// ---------- autostart ----------
+// Wpis w HKCU\…\Run (Menedżer zadań → Aplikacje autostartu). Źródłem prawdy jest Windows, nie plik ustawień.
+// Start z autostartu: ten sam electron.exe i repo co skrót na pulpicie, z --ukryty (tylko ikona w zasobniku).
+
+// Ta sama nazwa wpisu przy zapisie i odczycie — bez niej odczyt szuka wpisu pod nazwą aplikacji i widzi „wyłączony”.
+const AUTOSTART = () => ({ name: 'LocalVoice', path: process.execPath, args: [REPO, '--ukryty'] });
+
+function autostart() {
+  return U.autostartWlaczony(app.getLoginItemSettings(AUTOSTART()), 'LocalVoice', process.execPath);
+}
+
+/** --autostart=wlacz | --autostart=wylacz (np. z instalatora). Zwraca true, gdy był taki argument. */
+function argumentAutostartu(argv) {
+  const a = argv.find((x) => /^--autostart=(wlacz|wylacz)$/.test(x));
+  if (!a) return false;
+  ustawAutostart(a.endsWith('=wlacz'));
+  return true;
+}
+
+function ustawAutostart(wlacz) {
+  app.setLoginItemSettings({ ...AUTOSTART(), openAtLogin: Boolean(wlacz) });
+  return autostart();
+}
+
 // ---------- zasobnik ----------
 
 function odswiezZasobnik() {
@@ -203,7 +232,8 @@ function utworzZasobnik() {
 // ---------- IPC ----------
 
 const KANALY = {
-  'stan:pobierz': () => ({ ustawienia, ...migawka }),
+  'stan:pobierz': () => ({ ustawienia, ...migawka, autostart: autostart() }),
+  'autostart:ustaw': (dane) => ustawAutostart(dane?.wlacz),
   ustaw: (dane) => zmienUstawienia(dane),
   'model:pobierz': (dane) => {
     if (!U.MODELE.includes(dane?.model) || dane.model === 'auto') return false;
@@ -253,6 +283,7 @@ async function start() {
     wc.setWindowOpenHandler(() => ({ action: 'deny' }));
   });
 
+  argumentAutostartu(process.argv);
   ustawienia = U.wczytaj(PLIK_USTAWIEN, U.domyslne(app.getPath('documents')));
   podepnijKanaly();
   utworzPlakietke();
@@ -279,8 +310,15 @@ async function zrzuty(folder) {
   const zapiszZrzut = async (okno, plik) => fs.writeFileSync(path.join(folder, plik), (await okno.webContents.capturePage()).toPNG());
   fs.mkdirSync(folder, { recursive: true });
   await czekaj(Number(process.env.LOCALVOICE_ZRZUT_CZEKAJ || 9000));
+  const skala = Number(process.env.LOCALVOICE_ZRZUT_SKALA || 1); // 2 = ostre zrzuty na ekrany o dużej gęstości
+  const wysokosc = Number(process.env.LOCALVOICE_ZRZUT_WYSOKOSC || panel.getContentSize()[1]);
+  panel.webContents.setZoomFactor(skala);
+  plakietka.webContents.setZoomFactor(skala);
+  panel.setContentSize(400 * skala, wysokosc * skala);
+  await czekaj(800);
   await zapiszZrzut(panel, 'panel.png');
   ustawPlakietke('slucham', 'Słucham');
+  plakietka.setContentSize(PLAKIETKA.width * skala, PLAKIETKA.height * skala);
   for (const v of [0.1, 0.5, 0.9, 0.6, 0.3, 0.8, 0.4]) { wyslijDoOkna(plakietka, 'poziom', v); await czekaj(60); }
   await czekaj(1500);
   await zapiszZrzut(plakietka, 'plakietka-slucham.png');

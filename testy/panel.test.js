@@ -46,3 +46,13 @@ test('protokół: tylko pliki okien i zasobów, bez wyjścia z repo', () => {
   assert.equal(plikDlaAdresu('app://inny/aplikacja/okna/panel/index.html', REPO), null);
   assert.equal(plikDlaAdresu('app://localvoice/aplikacja/okna/panel/plik.exe', REPO), null);
 });
+
+test('autostart: odczyt z launchItems (Electron gubi --ukryty w openAtLogin)', () => {
+  const exe = 'C:\\dev\\lv\\electron.exe';
+  const wpis = { name: 'LocalVoice', path: exe, args: ['C:\\dev\\lv'], scope: 'user', enabled: true };
+  assert.equal(U.autostartWlaczony({ openAtLogin: false, launchItems: [wpis] }, 'LocalVoice', exe.toUpperCase()), true);
+  assert.equal(U.autostartWlaczony({ launchItems: [{ ...wpis, enabled: false }] }, 'LocalVoice', exe), false); // wyłączony w Menedżerze zadań
+  assert.equal(U.autostartWlaczony({ launchItems: [{ ...wpis, path: 'C:\\inny\\electron.exe' }] }, 'LocalVoice', exe), false);
+  assert.equal(U.autostartWlaczony({ launchItems: [] }, 'LocalVoice', exe), false);
+  assert.equal(U.autostartWlaczony(undefined, 'LocalVoice', exe), false);
+});
