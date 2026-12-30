@@ -1,0 +1,14 @@
+LocalVoice BudujemyAI
+Copyright 2026 Daniel Baranowski, BudujemyAI
+
+This product is licensed under the Apache License, Version 2.0
+(see the LICENSE file).
+
+This product uses, without bundling them in this repository:
+- faster-whisper (MIT) and CTranslate2 (MIT), https://github.com/SYSTRAN
+- OpenAI Whisper model weights (MIT), converted to CTranslate2 format,
+  downloaded from Hugging Face on request (Systran/faster-whisper-*,
+  mobiuslabsgmbh/faster-whisper-large-v3-turbo)
+- Electron (MIT), sounddevice (MIT), pynput (LGPL-3.0), numpy (BSD-3-Clause),
+  PyAV (BSD-3-Clause), huggingface_hub (Apache-2.0)
+- NVIDIA cuBLAS runtime (NVIDIA license) via the nvidia-cublas-cu12 package

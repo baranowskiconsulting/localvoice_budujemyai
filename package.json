@@ -1,0 +1,20 @@
+{
+  "name": "localvoice-budujemyai",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "LocalVoice BudujemyAI — dyktowanie lokalnie na Whisperze: przytrzymaj skrót, mów, puść, a tekst wklei się tam, gdzie stoi kursor.",
+  "type": "module",
+  "private": true,
+  "main": "aplikacja/glowny/index.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "electron .",
+    "instaluj-electron": "node node_modules/electron/install.js",
+    "test": "node --test \"testy/**/*.test.js\""
+  },
+  "devDependencies": {
+    "electron": "45.3.2"
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>LocalVoice</title>
+  <link rel="stylesheet" href="../wspolne.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main class="pn">
+    <header class="pn-naglowek">
+      <div class="pn-znak" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div>
+        <h1 class="pn-tytul">LocalVoice</h1>
+        <p class="pn-podtytul">Dyktowanie lokalnie na Whisperze · BudujemyAI</p>
+      </div>
+    </header>
+
+    <section class="pn-karta" aria-live="polite">
+      <div class="pn-stan"><span class="kropka" id="kropka"></span><strong id="stan">Uruchamiam silnik…</strong></div>
+      <p class="pn-maly" id="stan-opis"></p>
+      <p class="pn-wskazowka" id="wskazowka">Przytrzymaj <kbd id="skrot-kbd">Prawy Ctrl</kbd>, mów, puść — tekst wklei się tam, gdzie stoi kursor. <kbd>Esc</kbd> w trakcie anuluje.</p>
+    </section>
+
+    <section class="pn-sekcja">
+      <h2 class="pn-etykieta">Model Whisper</h2>
+      <div class="pn-segment" id="model-segment" role="group" aria-label="Model">
+        <button type="button" data-model="auto">Auto</button>
+        <button type="button" data-model="large-v3">large-v3</button>
+        <button type="button" data-model="large-v3-turbo">turbo</button>
+        <button type="button" data-model="small">small</button>
+      </div>
+      <ul class="pn-modele" id="modele"></ul>
+      <p class="pn-maly" id="miejsce"></p>
+      <p class="pn-uwaga" id="model-uwaga" hidden></p>
+    </section>
+
+    <section class="pn-sekcja">
+      <h2 class="pn-etykieta">Skrót klawiszowy</h2>
+      <div class="pn-rzad-skrot">
+        <span class="pn-skrot" id="skrot">Prawy Ctrl</span>
+        <button type="button" class="przycisk" id="skrot-zmien">Zmień</button>
+      </div>
+      <p class="pn-maly" id="skrot-opis">Przytrzymaj = słucha · puść = przepisuje i wkleja · Esc = anuluj</p>
+    </section>
+
+    <section class="pn-sekcja">
+      <h2 class="pn-etykieta">Mikrofon i język</h2>
+      <label class="pn-pole"><span class="pn-pole__nazwa">Mikrofon</span>
+        <select id="mikrofon"><option value="">Domyślny mikrofon Windows</option></select>
+      </label>
+      <div class="pn-pole"><span class="pn-pole__nazwa">Język</span>
+        <div class="pn-segment" id="jezyk-segment" role="group" aria-label="Język">
+          <button type="button" data-jezyk="pl">Polski</button>
+          <button type="button" data-jezyk="">Wykryj sam</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pn-sekcja">
+      <h2 class="pn-etykieta">Zapis transkrypcji</h2>
+      <label class="pn-przelacznik">
+        <input type="checkbox" id="zapis">
+        <span class="pn-przelacznik__suwak" aria-hidden="true"></span>
+        <span>Zapisuj każdą transkrypcję do pliku .txt</span>
+      </label>
+      <div class="pn-folder">
+        <span class="pn-folder__sciezka" id="folder" title=""></span>
+        <button type="button" class="przycisk" id="folder-zmien">Zmień</button>
+        <button type="button" class="przycisk przycisk--duch" id="folder-otworz">Otwórz</button>
+      </div>
+    </section>
+
+    <section class="pn-sekcja">
+      <h2 class="pn-etykieta">Ostatnie</h2>
+      <p class="pn-maly" id="historia-pusta">Tu pojawią się ostatnie dyktowania (tylko do zamknięcia aplikacji, chyba że zapis jest włączony).</p>
+      <ol class="pn-historia" id="historia"></ol>
+    </section>
+  </main>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

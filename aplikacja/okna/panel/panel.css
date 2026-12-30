@@ -1,0 +1,90 @@
+/* Panel LocalVoice: wąska kolumna (360–420 px), sekcje jedna pod drugą (wzorzec: budujemyai-live glowne.css). */
+.pn { display: flex; flex-direction: column; gap: 16px; padding: 16px 16px 22px; }
+
+.pn-naglowek { display: flex; align-items: center; gap: 12px; }
+.pn-znak {
+  display: flex; align-items: center; justify-content: center; gap: 2px; width: 32px; height: 32px; flex-shrink: 0;
+  border-radius: 9px; background: #1b2538; border: 1px solid var(--linia-2);
+}
+.pn-znak i { display: block; width: 3px; border-radius: 2px; background: var(--cyjan); }
+.pn-znak i:nth-child(1), .pn-znak i:nth-child(5) { height: 7px; }
+.pn-znak i:nth-child(2), .pn-znak i:nth-child(4) { height: 13px; }
+.pn-znak i:nth-child(3) { height: 19px; }
+.pn-tytul { margin: 0; font: 700 16px/1.2 var(--font); }
+.pn-podtytul { margin: 2px 0 0; font-size: 12px; color: var(--tekst-3); }
+
+.pn-karta { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--promien); background: var(--panel); border: 1px solid var(--linia); }
+.pn-stan { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.pn-maly { margin: 0; font-size: 12.5px; color: var(--tekst-2); }
+.pn-maly:empty { display: none; }
+.pn-wskazowka { margin: 0; font-size: 12.5px; line-height: 1.6; color: #a5f3fc; }
+.pn-uwaga { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--zolty-tlo); border: 1px solid rgba(251, 191, 36, 0.4); font-size: 12.5px; color: #fde68a; }
+
+.pn-sekcja { display: flex; flex-direction: column; gap: 8px; }
+.pn-etykieta { margin: 0; font: 700 11px/1 var(--font); letter-spacing: 0.09em; text-transform: uppercase; color: var(--tekst-3); }
+
+.pn-segment { display: flex; border: 1px solid var(--linia-2); border-radius: 9px; overflow: hidden; }
+.pn-segment button {
+  flex: 1; min-height: 34px; padding: 0 6px; border: 0; border-left: 1px solid var(--linia-2);
+  background: var(--panel-2); color: var(--tekst-2); font: 600 13px/1 var(--font); cursor: pointer;
+}
+.pn-segment button:first-child { border-left: 0; }
+.pn-segment button:hover:not(:disabled) { background: #22304a; color: var(--tekst); }
+.pn-segment button[aria-pressed='true'] { background: var(--cyjan-tlo); color: #a5f3fc; box-shadow: inset 0 -2px 0 var(--cyjan); }
+.pn-segment button:focus-visible { outline: 2px solid var(--cyjan); outline-offset: -2px; }
+
+.pn-modele { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pn-model {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px;
+  padding: 8px 10px; border-radius: 9px; background: var(--tlo-2); border: 1px solid var(--linia);
+}
+.pn-model--aktywny { border-color: rgba(34, 211, 238, 0.55); }
+.pn-model__nazwa { font: 650 13px/1.3 var(--font-mono); }
+.pn-model__opis { grid-column: 1; font-size: 12px; color: var(--tekst-3); }
+.pn-model__akcja { grid-row: 1 / span 2; grid-column: 2; font-size: 12.5px; }
+.pn-model__ok { color: var(--zielony); font-weight: 650; }
+.pn-model .przycisk { min-height: 30px; padding: 0 12px; font-size: 13px; }
+.pn-pasek { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--linia); overflow: hidden; }
+.pn-pasek i { display: block; height: 100%; width: 0; background: var(--cyjan); transition: width 200ms; }
+
+.pn-rzad-skrot { display: flex; align-items: center; gap: 10px; }
+.pn-skrot {
+  flex: 1; min-height: 38px; display: flex; align-items: center; padding: 0 12px; border-radius: 9px;
+  background: var(--tlo-2); border: 1px solid var(--linia-2); font: 650 14px/1.2 var(--font-mono);
+}
+.pn-skrot--lapie { border-color: var(--cyjan); color: #a5f3fc; animation: pn-mruga 1.1s ease-in-out infinite; }
+@keyframes pn-mruga { 50% { border-color: var(--linia-2); } }
+
+.pn-pole { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 8px; }
+.pn-pole__nazwa { font-size: 13px; color: var(--tekst-2); }
+select {
+  width: 100%; min-height: 36px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--linia-2);
+  background: var(--panel-2); color: var(--tekst); font: 500 13px/1 var(--font);
+}
+select:focus-visible { outline: 2px solid var(--cyjan); outline-offset: 1px; }
+
+.pn-przelacznik { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13.5px; }
+.pn-przelacznik input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pn-przelacznik__suwak { position: relative; width: 38px; height: 22px; border-radius: 11px; background: var(--linia-2); transition: background 120ms; flex-shrink: 0; }
+.pn-przelacznik__suwak::after { content: ''; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 120ms; }
+.pn-przelacznik input:checked + .pn-przelacznik__suwak { background: var(--cyjan); }
+.pn-przelacznik input:checked + .pn-przelacznik__suwak::after { transform: translateX(16px); }
+.pn-przelacznik input:focus-visible + .pn-przelacznik__suwak { outline: 2px solid var(--cyjan); outline-offset: 2px; }
+
+.pn-folder { display: flex; align-items: center; gap: 6px; }
+.pn-folder__sciezka {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left;
+  font: 500 12.5px/1.3 var(--font-mono); color: var(--tekst-2);
+}
+.pn-folder .przycisk { min-height: 32px; padding: 0 10px; font-size: 13px; }
+
+.pn-historia { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pn-historia li { padding: 8px 10px; border-radius: 9px; background: var(--tlo-2); border: 1px solid var(--linia); }
+.pn-historia__tekst { margin: 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.pn-historia__dol { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 11.5px; color: var(--tekst-3); }
+.pn-historia__dol button {
+  margin-left: auto; border: 1px solid var(--linia-2); border-radius: 7px; background: var(--panel-2);
+  color: var(--tekst-2); font: 600 12px/1 var(--font); padding: 5px 9px; cursor: pointer;
+}
+.pn-historia__dol button + button { margin-left: 0; }
+.pn-historia__dol button:hover { color: var(--tekst); background: #22304a; }

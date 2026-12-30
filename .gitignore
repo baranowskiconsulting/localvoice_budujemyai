@@ -1,0 +1,8 @@
+# Ustawienia i dziennik silnika (lokalne, mogą zawierać ścieżki użytkownika). Transkrypcje nigdy nie trafiają do repo.
+runtime/
+.venv/
+node_modules/
+__pycache__/
+*.log
+Thumbs.db
+.DS_Store

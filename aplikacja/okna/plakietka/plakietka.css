@@ -1,0 +1,28 @@
+/* Plakietka stanu: mała pigułka na dole ekranu, zawsze na wierzchu, nie przejmuje klawiatury ani myszy. */
+html, body.pk { height: 100%; overflow: hidden; background: transparent; }
+body.pk { display: flex; align-items: center; justify-content: center; user-select: none; }
+
+.pk-pigulka {
+  display: flex; align-items: center; gap: 10px; height: 38px; max-width: 272px; padding: 0 16px;
+  border-radius: 19px; background: rgba(11, 15, 23, 0.94); border: 1px solid var(--linia-2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); font: 650 13.5px/1 var(--font); color: var(--tekst);
+}
+.pk-kropka { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: var(--tekst-3); }
+.pk-tekst { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pk-czas { font: 700 12.5px/1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--tekst-2); }
+.pk-fala { display: none; align-items: center; gap: 2px; height: 18px; }
+.pk-fala i { display: block; width: 3px; height: 3px; border-radius: 2px; background: #fecaca; transition: height 90ms; }
+
+[data-rodzaj='slucham'] { border-color: rgba(239, 68, 68, 0.65); }
+[data-rodzaj='slucham'] .pk-kropka { background: var(--czerwony); box-shadow: 0 0 9px rgba(239, 68, 68, 0.85); animation: pk-mruga 1.1s ease-in-out infinite; }
+[data-rodzaj='slucham'] .pk-fala { display: flex; }
+[data-rodzaj='przepisuje'] { border-color: rgba(34, 211, 238, 0.6); }
+[data-rodzaj='przepisuje'] .pk-kropka { background: var(--cyjan); animation: pk-mruga 0.7s ease-in-out infinite; }
+[data-rodzaj='wklejono'] { border-color: rgba(52, 211, 153, 0.6); }
+[data-rodzaj='wklejono'] .pk-kropka { background: var(--zielony); }
+[data-rodzaj='anulowano'] .pk-kropka, [data-rodzaj='uwaga'] .pk-kropka { background: var(--zolty); }
+[data-rodzaj='uwaga'] { border-color: rgba(251, 191, 36, 0.55); }
+[data-rodzaj='blad'] { border-color: rgba(239, 68, 68, 0.65); }
+[data-rodzaj='blad'] .pk-kropka { background: var(--czerwony); }
+[data-rodzaj='uwaga'] .pk-tekst, [data-rodzaj='blad'] .pk-tekst { font-size: 12px; font-weight: 600; }
+@keyframes pk-mruga { 50% { opacity: 0.35; } }

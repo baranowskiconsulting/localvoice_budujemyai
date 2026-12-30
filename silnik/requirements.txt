@@ -1,0 +1,11 @@
+# Silnik LocalVoice (Python 3.13). Instalacja: narzedzia\instaluj.ps1
+faster-whisper==1.2.1
+ctranslate2==4.9.5
+# PyAV 16+ nie przyjmuje argumentu metadata_errors, którego używa faster-whisper 1.2.1
+av>=15,<16
+huggingface-hub==2.9.0
+numpy==2.6.0
+sounddevice==0.5.6
+pynput==1.8.2
+# cuBLAS 12 dla karty NVIDIA (CTranslate2 ma własny cuDNN, cuBLAS ładuje po nazwie). Bez karty NVIDIA: procesor.
+nvidia-cublas-cu12==12.9.2.10
