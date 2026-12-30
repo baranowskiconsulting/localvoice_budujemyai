@@ -62,7 +62,7 @@ section { display: grid; gap: 28px; }
 .sec-head { display: grid; gap: 10px; max-width: 70ch; }
 
 /* PRZYCISKI W PRAWYM GÓRNYM ROGU */
-.topbar { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 16px; margin-bottom: -88px; position: relative; z-index: 1; }
+.topbar { display: flex; justify-content: flex-end; align-items: center; align-self: start; flex-wrap: wrap; gap: 8px; padding-top: 16px; margin-bottom: -88px; position: relative; z-index: 1; }
 .top-btn { display: inline-flex; align-items: center; gap: 7px; font-size: 0.85rem; font-weight: 500; line-height: 1.2; padding: 7px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
 .top-btn:hover { border-color: var(--accent); color: var(--accent); }
 .top-btn svg { width: 16px; height: 16px; flex: none; }
