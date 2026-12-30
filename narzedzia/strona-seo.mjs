@@ -19,25 +19,14 @@ export function tekst(html) {
 }
 
 export function wyciagnijPytania(html) {
-  return [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary><div class="a">([\s\S]*?)<\/div><\/details>/g)]
+  return [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)]
     .map((m) => ({ pytanie: tekst(m[1]), odpowiedz: tekst(m[2]) }));
 }
 
+// kroki instalacji: <li id="krok-N"><h3>nazwa</h3><p>opis</p></li> (układ jak na stronie Dyktafonu)
 export function wyciagnijKroki(html) {
-  return [...html.matchAll(/<li class="step[^"]*" id="(krok-\d+)">([\s\S]*?)\n {6}<\/li>/g)].map((m) => {
-    const tresc = m[2];
-    const nazwa = tekst(/<h3>([\s\S]*?)<\/h3>/.exec(tresc)[1]);
-    const klik = [...tresc.matchAll(/<span class="btn">([\s\S]*?)<\/span>/g)].map((b) => tekst(b[1]));
-    const akapit = /<p>([\s\S]*?)<\/p>/.exec(tresc);
-    const czesci = [];
-    if (klik.length) czesci.push(klik.join(' → ') + '.');
-    if (akapit) czesci.push(tekst(akapit[1]));
-    else {
-      const uwaga = /<div class="note[^"]*"><b>([\s\S]*?)<\/b>/.exec(tresc);
-      if (uwaga) czesci.push(tekst(uwaga[1]));
-    }
-    return { id: m[1], nazwa, opis: czesci.join(' ') || nazwa };
-  });
+  return [...html.matchAll(/<li id="(krok-\d+)"><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/li>/g)]
+    .map((m) => ({ id: m[1], nazwa: tekst(m[2]), opis: tekst(m[3]) }));
 }
 
 export function zbudujDane(html) {

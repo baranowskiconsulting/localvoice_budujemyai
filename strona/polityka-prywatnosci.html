@@ -11,25 +11,32 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="stylesheet" href="/styl.css">
+<script src="/motyw.js"></script>
 </head>
 <body>
-<main class="prawne">
-  <div class="gora">
-    <a class="marka" href="/"><span class="fala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>LocalVoice BudujemyAI</a>
-    <a class="top-btn" href="/">← Wróć do strony</a>
+<header class="pasek-gora">
+  <div class="w">
+    <a class="logo" href="/"><img src="/favicon.svg" alt=""> LocalVoice <small>BudujemyAI</small></a>
+    <nav class="menu"><a href="/">Strona główna</a><a href="/regulamin">Regulamin</a></nav>
+    <button class="ikona-btn" id="btn-motyw" title="Jasny / ciemny motyw" aria-label="Przełącz jasny lub ciemny motyw">
+      <svg class="ik-ksiezyc" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      <svg class="ik-slonce" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </div>
+</header>
 
-  <article>
+<main class="dok">
+  <p class="eyebrow">Dokument</p>
     <h1>Polityka prywatności LocalVoice</h1>
-    <p class="wersja">Wersja 1.0 · obowiązuje od 30 grudnia 2026 r.</p>
+    <p class="meta">Wersja 1.1 · obowiązuje od 30 grudnia 2026 r.</p>
 
-    <div class="skrot">
-      <b>W skrócie:</b>
+    <div class="wazne">
+      <p><b>W skrócie:</b></p>
       <ul>
         <li>Twój głos, nagrania i podyktowany tekst nie opuszczają Twojego komputera. Mowę przepisuje model Whisper uruchomiony u Ciebie.</li>
         <li>Aplikacja nie ma kont, analityki, reklam ani telemetrii. Nie wysyła mi niczego.</li>
         <li>Do internetu aplikacja łączy się tylko wtedy, gdy klikniesz „Pobierz” przy modelu (Hugging Face).</li>
-        <li>Ta strona nie używa cookies ani skryptów i czcionek z innych serwisów. Jedyne dane, które mogą do mnie trafić, to techniczne logi serwera strony i Twoje wiadomości e-mail, jeśli do mnie napiszesz.</li>
+        <li>Ta strona nie ma formularzy, nie używa cookies, analityki ani reklam i nie ładuje czcionek ani skryptów z innych serwisów. Jedyne dane, które mogą do mnie trafić, to techniczne logi serwera strony i Twoje wiadomości e-mail, jeśli do mnie napiszesz.</li>
       </ul>
     </div>
 
@@ -63,8 +70,8 @@
       <li><b>Kto przetwarza:</b> Vercel Inc. jako podmiot przetwarzający w moim imieniu, na podstawie umowy powierzenia (Data Processing Addendum).</li>
       <li><b>Przekazanie poza EOG:</b> Vercel jest firmą z USA i dane mogą trafiać do USA. Podstawą jest decyzja Komisji Europejskiej o odpowiednim stopniu ochrony w ramach EU-US Data Privacy Framework (Vercel deklaruje certyfikację) oraz standardowe klauzule umowne zatwierdzone przez Komisję, zawarte w umowie powierzenia. Kopię zabezpieczeń możesz dostać, pisząc do mnie.</li>
     </ul>
-    <p><b>Cookies.</b> Strona nie używa cookies ani pamięci przeglądarki.</p>
-    <p><b>Bez zewnętrznych usług.</b> Strona nie korzysta z Google Analytics ani innej analityki, pikseli reklamowych, czcionek z Google Fonts ani skryptów z innych serwisów. Czcionki (Bricolage Grotesque, Inter, JetBrains Mono) są wysyłane z tego samego serwera co strona. Linki do innych stron (np. GitHub, budujemyai.pl, uodo.gov.pl) prowadzą do serwisów, które mają własne zasady prywatności; dostają one Twoje dane dopiero wtedy, gdy w taki link klikniesz.</p>
+    <p><b>Cookies i pamięć przeglądarki.</b> Strona nie używa cookies. Jeśli przełączysz motyw strony (jasny/ciemny), Twój wybór zapisuje się tylko w pamięci Twojej przeglądarki (localStorage), żeby przy kolejnej wizycie strona wyglądała tak samo. Ta informacja nie jest nigdzie wysyłana, a usuniesz ją, czyszcząc dane strony w przeglądarce.</p>
+    <p><b>Bez zewnętrznych usług.</b> Strona nie korzysta z Google Analytics ani innej analityki, pikseli reklamowych, czcionek z Google Fonts ani skryptów z innych serwisów. Strona korzysta z czcionek zainstalowanych w Twoim systemie i niczego nie pobiera z innych serwerów. Linki do innych stron (np. GitHub, budujemyai.pl, uodo.gov.pl) prowadzą do serwisów, które mają własne zasady prywatności; dostają one Twoje dane dopiero wtedy, gdy w taki link klikniesz.</p>
 
     <h2>4. Kontakt e-mail</h2>
     <p>Jeśli napiszesz do mnie (np. z pytaniem albo zgłoszeniem błędu), przetwarzam Twój adres e-mail i to, co podasz w wiadomości.</p>
@@ -90,12 +97,18 @@
 
     <h2>7. Zmiany polityki</h2>
     <p>Jeśli zmieni się sposób działania strony albo aplikacji, zaktualizuję tę politykę i podam na górze nową wersję i datę.</p>
-  </article>
-
-  <footer>
-    <nav aria-label="Stopka"><a href="/">LocalVoice</a><a href="/regulamin">Regulamin</a><a href="https://github.com/baranowskiconsulting/localvoice_budujemyai" target="_blank" rel="noopener">Kod na GitHubie</a></nav>
-    <p>Daniel Baranowski (BudujemyAI) · ul. Ludwika Zamenhofa 26/4, 58-105 Świdnica · NIP 8842837406 · <a href="mailto:ai@baranowski.consulting">ai@baranowski.consulting</a></p>
-  </footer>
 </main>
+
+<footer class="stopka dok-stopka">
+  <nav>
+    <a href="/">LocalVoice</a>
+    <a href="/regulamin">Regulamin</a>
+    <a href="/polityka-prywatnosci">Polityka prywatności</a>
+    <a href="https://github.com/baranowskiconsulting/localvoice_budujemyai" target="_blank" rel="noopener">Kod na GitHubie</a>
+  </nav>
+  <p>Daniel Baranowski (BudujemyAI) · ul. Ludwika Zamenhofa 26/4, 58-105 Świdnica · NIP 8842837406 · ai@baranowski.consulting</p>
+</footer>
+
+<script src="/strona.js"></script>
 </body>
 </html>
