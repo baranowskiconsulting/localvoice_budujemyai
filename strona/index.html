@@ -255,6 +255,7 @@
 </script>
 </head>
 <body>
+<div class="tlo" aria-hidden="true"></div>
 <div class="page">
 
 <nav class="outline" id="konspekt" aria-label="Spis treści">
@@ -291,7 +292,7 @@
   <header class="hero" id="start">
     <div class="hero-text">
       <span class="znak"><span class="fala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>BudujemyAI LocalVoice · dyktowanie</span>
-      <h1>Mów zamiast pisać.<br>Tekst sam wpada<br>przy kursorze.</h1>
+      <h1>Mów zamiast pisać.<br>Tekst sam wpada<br><span class="blask">przy kursorze.</span></h1>
       <p class="lead">Mała aplikacja na Windows: przytrzymujesz <kbd>Prawy Ctrl</kbd>, mówisz, puszczasz — a podyktowany tekst wkleja się do Worda, przeglądarki, maila czy Slacka. Mowę przepisuje Whisper na Twoim komputerze. Nic nie idzie do chmury.</p>
       <div class="facts">
         <span class="chip">Whisper large-v3 · turbo · small</span>
@@ -326,9 +327,9 @@
       <p class="lead">Nie przełączasz okien i niczego nie kopiujesz. Kursor stoi tam, gdzie ma trafić tekst — reszta dzieje się sama.</p>
     </div>
     <div class="ruch">
-      <div class="card"><span class="k">wciśnij i trzymaj</span><h3>Przytrzymaj skrót</h3><p>Domyślnie <kbd>Prawy Ctrl</kbd>. Na dole ekranu pojawia się plakietka „Słucham” z falą głosu i licznikiem czasu.</p></div>
-      <div class="card"><span class="k">mów normalnie</span><h3>Mów</h3><p>Zdanie, akapit, notatka ze spotkania. Whisper sam stawia kropki i przecinki, a krótkie pauzy mu nie przeszkadzają.</p></div>
-      <div class="card"><span class="k">puść</span><h3>Puść — tekst się wkleja</h3><p>Po chwili tekst pojawia się tam, gdzie stoi kursor. Rozmyśliłeś się w trakcie? <kbd>Esc</kbd> anuluje i nic się nie wklei.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span><span class="k">wciśnij i trzymaj</span><h3>Przytrzymaj skrót</h3><p>Domyślnie <kbd>Prawy Ctrl</kbd>. Na dole ekranu pojawia się plakietka „Słucham” z falą głosu i licznikiem czasu.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><span class="k">mów normalnie</span><h3>Mów</h3><p>Zdanie, akapit, notatka ze spotkania. Whisper sam stawia kropki i przecinki, a krótkie pauzy mu nie przeszkadzają.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg></span><span class="k">puść</span><h3>Puść — tekst się wkleja</h3><p>Po chwili tekst pojawia się tam, gdzie stoi kursor. Rozmyśliłeś się w trakcie? <kbd>Esc</kbd> anuluje i nic się nie wklei.</p></div>
     </div>
   </section>
 
@@ -339,12 +340,12 @@
       <h2 id="h-funkcje">Wszystko, czego potrzeba do dyktowania, i nic więcej</h2>
     </div>
     <div class="grid-3">
-      <div class="card"><span class="k">modele</span><h3>Trzy modele Whisper</h3><p>large-v3 (najdokładniejszy), large-v3-turbo (szybszy) i small (lekki). Każdy pobierasz jednym przyciskiem, z paskiem postępu.</p></div>
-      <div class="card"><span class="k">tryb auto</span><h3>Sam dobiera model</h3><p>Auto używa large-v3-turbo. Gdy na dysku brakuje na niego miejsca, bierze small i mówi, ile miejsca zostało.</p></div>
-      <div class="card"><span class="k">skrót</span><h3>Twój własny skrót</h3><p>Klikasz „Zmień” i naciskasz klawisze: np. <kbd>F9</kbd> albo <kbd>Ctrl</kbd> + <kbd>Win</kbd>. Klawisz skrótu nie wpisuje się do dokumentu.</p></div>
-      <div class="card"><span class="k">zapis</span><h3>Każda transkrypcja w pliku</h3><p>Po włączeniu zapisu każde dyktowanie trafia do osobnego pliku <code>.txt</code> z datą i godziną w nazwie, w folderze, który wybierzesz.</p></div>
-      <div class="card"><span class="k">autostart</span><h3>Startuje z Windowsem</h3><p>Jeden przełącznik: po zalogowaniu LocalVoice czeka schowany w zasobniku, a skrót od razu działa.</p></div>
-      <div class="card"><span class="k">schowek</span><h3>Schowek wraca na miejsce</h3><p>Tekst wkleja się przez schowek, a potem LocalVoice przywraca to, co w nim miałeś. Ostatnie dyktowania możesz skopiować z panelu.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="k">modele</span><h3>Trzy modele Whisper</h3><p>large-v3 (najdokładniejszy), large-v3-turbo (szybszy) i small (lekki). Każdy pobierasz jednym przyciskiem, z paskiem postępu.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg></span><span class="k">tryb auto</span><h3>Sam dobiera model</h3><p>Auto używa large-v3-turbo. Gdy na dysku brakuje na niego miejsca, bierze small i mówi, ile miejsca zostało.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span><span class="k">skrót</span><h3>Twój własny skrót</h3><p>Klikasz „Zmień” i naciskasz klawisze: np. <kbd>F9</kbd> albo <kbd>Ctrl</kbd> + <kbd>Win</kbd>. Klawisz skrótu nie wpisuje się do dokumentu.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg></span><span class="k">zapis</span><h3>Każda transkrypcja w pliku</h3><p>Po włączeniu zapisu każde dyktowanie trafia do osobnego pliku <code>.txt</code> z datą i godziną w nazwie, w folderze, który wybierzesz.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></span><span class="k">autostart</span><h3>Startuje z Windowsem</h3><p>Jeden przełącznik: po zalogowaniu LocalVoice czeka schowany w zasobniku, a skrót od razu działa.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></span><span class="k">schowek</span><h3>Schowek wraca na miejsce</h3><p>Tekst wkleja się przez schowek, a potem LocalVoice przywraca to, co w nim miałeś. Ostatnie dyktowania możesz skopiować z panelu.</p></div>
     </div>
   </section>
 
@@ -396,9 +397,9 @@
       <h2 id="h-prywatnosc">Twój głos nie wychodzi z komputera</h2>
     </div>
     <div class="grid-3">
-      <div class="card"><span class="k">bez chmury</span><h3>Whisper działa u Ciebie</h3><p>Nagranie i tekst powstają na Twoim komputerze. LocalVoice nie wysyła ich nigdzie i nie ma żadnej analityki. Internet jest potrzebny tylko do pobrania modelu.</p></div>
-      <div class="card"><span class="k">mikrofon</span><h3>Słucha tylko, gdy trzymasz klawisz</h3><p>Mikrofon otwiera się po wciśnięciu skrótu i zamyka po puszczeniu. Nagranie żyje w pamięci, nie zapisuje się na dysk.</p></div>
-      <div class="card"><span class="k">nagrania ekranu</span><h3>Plakietka nie trafia do nagrań</h3><p>Plakietka „Słucham” jest niewidoczna dla OBS i innych nagrywarek ekranu, więc możesz dyktować w trakcie nagrywania szkolenia.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span class="k">bez chmury</span><h3>Whisper działa u Ciebie</h3><p>Nagranie i tekst powstają na Twoim komputerze. LocalVoice nie wysyła ich nigdzie i nie ma żadnej analityki. Internet jest potrzebny tylko do pobrania modelu.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="k">mikrofon</span><h3>Słucha tylko, gdy trzymasz klawisz</h3><p>Mikrofon otwiera się po wciśnięciu skrótu i zamyka po puszczeniu. Nagranie żyje w pamięci, nie zapisuje się na dysk.</p></div>
+      <div class="card"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-2.2 3.3M6.1 6.1A13 13 0 0 0 2 12c1 2.5 5 7 10 7a10 10 0 0 0 4-.8"/></svg></span><span class="k">nagrania ekranu</span><h3>Plakietka nie trafia do nagrań</h3><p>Plakietka „Słucham” jest niewidoczna dla OBS i innych nagrywarek ekranu, więc możesz dyktować w trakcie nagrywania szkolenia.</p></div>
     </div>
     <p class="caption">Szczegóły: <a href="/polityka-prywatnosci">polityka prywatności</a> i <a href="/regulamin">regulamin</a>.</p>
   </section>
