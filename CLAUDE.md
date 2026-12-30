@@ -15,5 +15,9 @@
     pełną ścieżką przed modelem (wzorzec Klipero `transcription/transcriber.py`).
   - Ustawienia JSON zapisywane z PowerShella 5.1 muszą być bez BOM (`UTF8Encoding $false`), inaczej panel
     weźmie domyślne.
+  - Mikrofon otwiera wątek skrótu, a PortAudio startuje w wątku poleceń: bez `CoInitializeEx` w wątku otwierającym
+    WASAPI pada z „Unanticipated host error … WdmSyncIoctl GLE = 0x490” (`nagrywanie._com_w_watku`). Test z
+    `LOCALVOICE_PLIK_TESTOWY` omija mikrofon, więc tego nie łapie — zmiany w `nagrywanie.py` sprawdzać próbą
+    start/stop strumienia z innego wątku (bez odczytu dźwięku).
   - Hak klawiatury pomija zdarzenia z `dwExtraInfo = 0x4C56` (nasze Ctrl+V); wywołania w haku muszą być szybkie.
 - Teksty w `.ps1`/`.cmd` bez polskich liter; `.ps1`/`.cmd` z końcami CRLF.

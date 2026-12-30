@@ -47,6 +47,16 @@ def _znajdz(nazwa: str | None):
     return None  # mikrofonu nie ma (odłączony) — weźmiemy domyślny
 
 
+def _com_w_watku() -> None:
+    """WASAPI potrzebuje COM w wątku, który otwiera strumień. PortAudio włącza go tylko w wątku, w którym
+    wystartował (u nas: wątek poleceń), a mikrofon otwiera wątek skrótu — bez tego start kończy się
+    „Unanticipated host error … WdmSyncIoctl GLE = 0x490”. Ponowne wywołanie w tym samym wątku nic nie zmienia."""
+    import ctypes
+
+    if hasattr(ctypes, "windll"):
+        ctypes.windll.ole32.CoInitializeEx(None, 0)  # COINIT_MULTITHREADED
+
+
 class Nagrywarka:
     """start() / stop() -> (próbki float32 mono, częstotliwość). poziom(0..1) ok. 12 razy na sekundę."""
 
@@ -64,6 +74,7 @@ class Nagrywarka:
         import sounddevice as sd
 
         t0 = time.perf_counter()
+        _com_w_watku()
         urz = _znajdz(self.mikrofon)
         if urz is None and self.mikrofon:
             urz = _znajdz(None)
