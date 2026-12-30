@@ -19,6 +19,7 @@ const CHROME = process.env.CHROME || [
 
 const font = (plik) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(STRONA, 'fonty', plik)).toString('base64')}) format('woff2')`;
 const FONTY = `<style>
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-stretch: 75% 100%; src: ${font('bricolage-grotesque.woff2')}; }
 @font-face { font-family: Inter; font-weight: 100 900; src: ${font('inter-latin.woff2')}; unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: Inter; font-weight: 100 900; src: ${font('inter-latin-ext.woff2')}; unicode-range: U+0100-02BA; }
 @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: ${font('jetbrains-mono-latin.woff2')}; unicode-range: U+0000-00FF, U+2000-206F; }
@@ -31,7 +32,7 @@ body { width: 1200px; height: 630px; background: #0b0f17; color: #e8edf6; font-f
 .znak { display: inline-flex; align-items: center; gap: 12px; font-family: "JetBrains Mono", monospace; font-size: 19px; letter-spacing: 0.14em; text-transform: uppercase; color: #22d3ee; font-weight: 600; }
 .fala { display: inline-flex; align-items: center; gap: 3px; height: 22px; } .fala i { display: block; width: 4px; border-radius: 2px; background: #22d3ee; }
 .fala i:nth-child(1), .fala i:nth-child(5) { height: 8px; } .fala i:nth-child(2), .fala i:nth-child(4) { height: 15px; } .fala i:nth-child(3) { height: 22px; }
-h1 { font-weight: 800; font-size: 50px; line-height: 1.07; letter-spacing: -0.025em; margin: 22px 0 22px; }
+h1 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 58px; line-height: 1.06; letter-spacing: -0.02em; margin: 22px 0 22px; }
 p { font-size: 23px; line-height: 1.4; color: #a0abbd; }
 kbd { font-family: "JetBrains Mono", monospace; font-size: 20px; padding: 1px 9px; border-radius: 7px; border: 1px solid #33425f; border-bottom-width: 3px; background: #1b2538; color: #e8edf6; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
@@ -52,7 +53,7 @@ kbd { font-family: "JetBrains Mono", monospace; font-size: 20px; padding: 1px 9p
 </style></head><body>
 <div>
   <span class="znak"><span class="fala"><i></i><i></i><i></i><i></i><i></i></span>LocalVoice</span>
-  <h1>Mówisz zamiast pisać.<br>Tekst sam wpada<br>przy kursorze.</h1>
+  <h1>Mów zamiast pisać.<br>Tekst sam wpada<br>przy kursorze.</h1>
   <p>Przytrzymaj <kbd>Prawy Ctrl</kbd>, mów, puść. Whisper na Twoim komputerze, bez chmury.</p>
   <div class="chips"><span class="chip">Whisper large-v3</span><span class="chip">100% lokalnie</span><span class="chip">za darmo</span></div>
 </div>
