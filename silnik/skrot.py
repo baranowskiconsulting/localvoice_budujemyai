@@ -56,27 +56,32 @@ class Skrot:
 
     akcja: "start" | "stop" | "anuluj" | "przerwij" | None. „przerwij” = w trakcie wciśnięto inny
     klawisz (np. Prawy Ctrl + C do kopiowania) — nagranie wyrzucamy bez komunikatu.
-    polknij: True = zdarzenie nie trafia do aktywnej aplikacji (klawisz skrótu nie będący
-    modyfikatorem, np. Spacja w Ctrl+Spacja, oraz Esc, gdy anuluje).
+    polknij: True = zdarzenie nie trafia do aktywnej aplikacji: klawisz skrótu nie będący
+    modyfikatorem (np. Spacja w Ctrl+Spacja), ale tylko wciśnięty razem z resztą skrótu — sama
+    Spacja ma pisać normalnie; puszczenie i powtórki połykamy tylko po połkniętym wciśnięciu.
+    Do tego Esc, gdy anuluje.
     """
 
     def __init__(self, vks, czy_wcisniety=None):
         self.vks = set(uporzadkuj(vks))
         self.wcisniete: set[int] = set()
+        self.polkniete: set[int] = set()  # wciśnięcia połknięte — ich powtórki i puszczenie też
         self.aktywny = False   # trwa nagranie
         self.zuzyty = False    # nagranie przerwane/anulowane: czekamy na puszczenie klawiszy skrótu
         self.czy_wcisniety = czy_wcisniety  # sprawdzenie w systemie (usuwa klawisze „zawieszone”)
 
     def klawisz(self, vk: int, wcisniety: bool):
         vk = OGOLNE.get(vk, vk)
-        polknij = vk in self.vks and vk not in MODYFIKATORY
         if wcisniety:
             if self.czy_wcisniety and vk not in self.wcisniete:
                 self.wcisniete = {k for k in self.wcisniete if self.czy_wcisniety(k)}
             powtorka = vk in self.wcisniete
             self.wcisniete.add(vk)
             if powtorka:
-                return None, polknij
+                return None, vk in self.polkniete
+            polknij = vk in self.vks and vk not in MODYFIKATORY and self.wcisniete == self.vks
+            if polknij:
+                self.polkniete.add(vk)
             if self.aktywny:
                 self.aktywny, self.zuzyty = False, True
                 if vk == VK_ESC:
@@ -88,6 +93,8 @@ class Skrot:
             return None, polknij
 
         self.wcisniete.discard(vk)
+        polknij = vk in self.polkniete
+        self.polkniete.discard(vk)
         if vk in self.vks:
             if self.aktywny:
                 self.aktywny, self.zuzyty = False, True

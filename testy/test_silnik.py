@@ -55,6 +55,20 @@ class TestSkrot(unittest.TestCase):
         s.klawisz(LCTRL, True)
         self.assertEqual(s.klawisz(SPACJA, True), ("start", True))
 
+    def test_sama_spacja_pisze_normalnie(self):
+        """Skrót Lewy Ctrl + Spacja nie może zabierać Spacji przy zwykłym pisaniu."""
+        s = Skrot([LCTRL, SPACJA])
+        self.assertEqual(s.klawisz(SPACJA, True), (None, False))
+        self.assertEqual(s.klawisz(SPACJA, True), (None, False))  # autopowtarzanie
+        self.assertEqual(s.klawisz(SPACJA, False), (None, False))
+        s.klawisz(LSHIFT, True)  # Shift + Spacja też przechodzi
+        self.assertEqual(s.klawisz(SPACJA, True), (None, False))
+        self.assertEqual(s.klawisz(SPACJA, False), (None, False))
+        s.klawisz(LSHIFT, False)
+        s.klawisz(LCTRL, True)  # dopiero z Ctrl: start i połknięcie
+        self.assertEqual(s.klawisz(SPACJA, True), ("start", True))
+        self.assertEqual(s.klawisz(SPACJA, False), ("stop", True))
+
     def test_nie_startuje_z_dodatkowym_klawiszem(self):
         s = Skrot([RCTRL])
         s.klawisz(LSHIFT, True)
